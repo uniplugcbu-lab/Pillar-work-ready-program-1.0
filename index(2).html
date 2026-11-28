@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pillar Work-Ready Quiz</title>
+<style>
+:root{--bg:#f6f4f2;--card:#fff;--tx:#1d1d1f;--mu:#6b6b70;--ac:#a6192e;--ok:#1a7f45;--bad:#c0392b;--bd:#e3dfdb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161214;--card:#221c1f;--tx:#f2eeee;--mu:#a7a0a2;--ac:#e0566b;--ok:#4cc27f;--bad:#ef6b5c;--bd:#3a3236;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161214;--card:#221c1f;--tx:#f2eeee;--mu:#a7a0a2;--ac:#e0566b;--ok:#4cc27f;--bad:#ef6b5c;--bd:#3a3236;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:8px 0 2px;color:var(--ac)}h2{font-size:18px;margin:0 0 10px}
+.sub{color:var(--mu);font-size:14px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--bd);border-radius:10px;font-size:16px;background:var(--bg);color:var(--tx)}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:600;width:100%;margin-top:12px}
+.btn:disabled{opacity:.4}.ghost{background:none;color:var(--ac);border:1px solid var(--ac)}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:12px;margin:8px 0}
+.opt.sel{border-color:var(--ac);outline:2px solid var(--ac)}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden;margin-bottom:12px}.bar i{display:block;height:100%;background:var(--ac)}
+.lvl{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+.big{font-size:48px;font-weight:700;margin:4px 0}.win{color:var(--ok)}.lose{color:var(--bad)}
+.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 6px;text-align:left;border-bottom:1px solid var(--bd)}th{color:var(--mu);font-size:12px;text-transform:uppercase}
+tr.w td{background:rgba(76,194,127,.15);font-weight:600}
+.tag{font-size:11px;background:var(--ok);color:#fff;border-radius:6px;padding:2px 6px;margin-left:6px}
+.note{color:var(--mu);font-size:13px}
+</style></head><body><main>
+<h1>Pillar Work-Ready Quiz</h1>
+<p class="sub">From Campus to the Workplace · 20 questions · 85% or more qualifies</p>
+<div id="app"></div>
+</main>
+<script>
+const Q=[
+["What is the name of the programme?",["Pillar Career Launch 2.0","Pillar Work-Ready Programme 1.0","Pillar Graduate Summit","Campus to Career Expo"],1],
+["On what date was the launch programme held?",["Friday, 27 November 2026","Sunday, 29 November 2026","Saturday, 28 November 2026","Saturday, 21 November 2026"],2],
+["What was the format of the programme?",["Virtual","Physical, in Lusaka","Hybrid","Radio broadcast"],0],
+["What time did the programme start (CAT)?",["08:00","10:00","09:30","09:00"],3],
+["Who is the CEO of Pillar HR Consultancy & Recruitment Ltd?",["Mr Kelvin Mbao","Ms Monde Mumeka","Ms Grace Komugisha","Mr Owen Katongo Kabanda"],1],
+["What is the programme's theme line?",["Hire Smart, Work Smart","Skills for Tomorrow","From Campus to the Workplace","Ready, Set, Work"],2],
+["Who presented Employability and Career Readiness?",["Ms Grace Komugisha","Ms Monde Mumeka","Mr Gowokani Muchulu","Mr Kelvin Mbao"],0],
+["Who presented Workplace Etiquette & Communication?",["Mr Owen Katongo Kabanda","Mr Gowokani Muchulu","Mr Kelvin Mbao","Mr Mbalendo Longwe"],3],
+["Who delivered the Keynote Address?",["Mr Mbalendo Longwe","Mr Owen Katongo Kabanda","Ms Grace Komugisha","Mr Kelvin Mbao"],1],
+["Which organisation does Mr Gowokani Muchulu work for?",["Dangote Cement Zambia","Umoja International","Ernst & Young Zambia","Pillar HR"],2],
+["Who led the 'Key Takeaways & Participant Reflections' slot?", ["Ms Monde Mumeka", "Selected participants", "Mr Kelvin Mbao", "Mr Owen Katongo Kabanda"], 1],
+["Which presenter is the Learning and Development Manager, and at which organisation?", ["Ms Monde Mumeka, Pillar HR", "Mr Mbalendo Longwe, Dangote Cement Zambia", "Ms Grace Komugisha, Umoja International", "Mr Owen Katongo Kabanda, Ernst & Young"], 2],
+["How much total time was allocated to the three topic presentations (Employability, Etiquette, Professional Image)?", ["60 minutes", "75 minutes", "105 minutes", "90 minutes"], 3],
+["Which session ran 09:10–09:25?", ["Participant Login & Check-in", "Welcome, Introductions & Keynote Introduction", "Keynote Address", "Employability and Career Readiness"], 1],
+["Which session came immediately after Workplace Etiquette & Communication?", ["Health Break", "Professional Image, Conduct and Confidence", "Panel Discussion & Audience Q&A", "Keynote Address"], 0],
+["Which single session was the longest in the programme?", ["Keynote Address", "Panel Discussion & Audience Q&A", "Employability and Career Readiness", "Professional Image, Conduct and Confidence"], 1],
+["Which item is NOT listed under Employability and Career Readiness?", ["CV preparation and effective job applications", "Interview preparation", "Common mistakes job seekers should avoid", "Professional dressing and presentation"], 3],
+["Which item is NOT listed under Workplace Etiquette and Communication?", ["Understanding employer expectations", "Relationships with colleagues and supervisors", "Professional communication", "Working effectively with others"], 0],
+["Which statement about the Closing Remarks & Vote of Thanks is correct?", ["12:35–12:45, led by Mr Kelvin Mbao", "12:45–13:00, led by Ms Monde Mumeka (Host)", "12:45–13:00, led by Mr Owen Katongo Kabanda", "12:35–12:45, led by Ms Monde Mumeka"], 1],
+["In the Panel Discussion, who was the Audience Questions Coordinator?", ["Ms Monde Mumeka", "Mr Owen Katongo Kabanda", "Mr Gowokani Muchulu", "Mr Kelvin Mbao"], 3]
+];
+const LV=i=>i<7?"Easy":i<12?"Medium":"Hard";
+const app=document.getElementById("app");
+let db=null,uid=null,me="",i=0,ans=[],pick=null,t0=0,mine=null,rows=[],unsub=null;
+const el=(h)=>{app.innerHTML=h};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function fmt(s){return Math.floor(s/60)+"m "+String(s%60).padStart(2,"0")+"s"}
+async function init(){
+  home();
+  try{db=await claude.use("db");const u=await claude.use("user");if(u&&u.id)uid=await u.id();}catch(e){}
+  if(db&&uid){try{const s=await db.collection("results").doc(uid).get();if(s.exists){mine=s.data();}}catch(e){}home();}
+  else if(!db)home();
+}
+function home(){
+  if(mine){el(`<div class="card"><h2>You have already taken the quiz</h2><p>${esc(mine.name)}: <b>${mine.pct}%</b> (${mine.score}/20)</p><button class="btn" onclick="board()">View leaderboard</button></div>`);return}
+  el(`<div class="card"><h2>Enter your name</h2><p class="sub">One attempt per person. Questions go from easy to hard.</p>
+  <input id="nm" type="text" maxlength="40" placeholder="Full name" autocomplete="name">
+  <button class="btn" onclick="start()">Start quiz</button>
+  <button class="btn ghost" onclick="board()">View leaderboard</button>
+  </div>`);
+}
+function start(){const v=document.getElementById("nm").value.trim();if(v.length<2){alert("Please enter your full name");return}
+  me=v;i=0;ans=[];t0=Date.now();q();}
+function q(){
+  pick=null;const d=Q[i];
+  el(`<div class="card"><div class="bar"><i style="width:${i/20*100}%"></i></div>
+  <div class="lvl">Question ${i+1} of 20 · ${LV(i)}</div><h2>${esc(d[0])}</h2>
+  ${d[1].map((o,k)=>`<button class="opt" onclick="sel(${k})" id="o${k}">${esc(o)}</button>`).join("")}
+  <button class="btn" id="nx" disabled onclick="next()">${i==19?"Finish":"Next"}</button></div>`);
+}
+function sel(k){pick=k;document.querySelectorAll(".opt").forEach((b,j)=>b.classList.toggle("sel",j==k));document.getElementById("nx").disabled=false}
+async function next(){ans.push(pick);if(i<19){i++;q();return}
+  const score=ans.reduce((a,x,k)=>a+(x===Q[k][2]?1:0),0),pct=Math.round(score/20*100),secs=Math.round((Date.now()-t0)/1000);
+  const rec={name:me,score,pct,secs,ts:Date.now()};
+  let saved=false;if(db&&uid){try{await db.collection("results").doc(uid).set(rec);mine=rec;saved=true}catch(e){}}
+  el(`<div class="card" style="text-align:center"><div class="lvl">Your score</div><div class="big ${pct>=85?"win":"lose"}">${pct}%</div>
+  <p>${score} out of 20 correct · ${fmt(secs)}</p>
+  <h2 class="${pct>=85?"win":"lose"}">${pct>=85?"You qualify as a winner candidate!":"Below 85%, not a winner this time."}</h2>
+  ${saved?"":`<p class="note">Your name is not on the shared leaderboard. Screenshot this page and send it to the host: ${esc(me)}, ${pct}%.</p>`}<p class="note">Only the top two qualifying scores (fastest time breaks ties) win.</p>
+  <button class="btn" onclick="board()">View leaderboard</button></div>`);
+}
+function board(){
+  el(`<div class="card"><h2>Leaderboard</h2><div id="lb" class="tbl">Loading…</div>
+  <button class="btn ghost" onclick="if(unsub)unsub();home()">Back</button></div>`);
+  if(!db){document.getElementById("lb").textContent="Sign in to Claude to see results.";return}
+  if(unsub)unsub();
+  const tm=setTimeout(()=>{const x=document.getElementById("lb");if(x&&x.textContent=="Loading…")x.textContent="Could not load results."},10000);
+  unsub=db.collection("results").onSnapshot(s=>{clearTimeout(tm);rows=s.docs.map(d=>({id:d.id,...d.data()}));draw()},()=>{clearTimeout(tm);const x=document.getElementById("lb");if(x)x.textContent="Could not load results."});
+}
+function draw(){
+  const x=document.getElementById("lb");if(!x)return;
+  if(!rows.length){x.textContent="No participants yet.";return}
+  const r=[...rows].sort((a,b)=>b.pct-a.pct||b.score-a.score||a.secs-b.secs);
+  let w=0;r.forEach(p=>{p.win=p.pct>=85&&w<2;if(p.win)w++});
+  const tb=document.createElement("table");
+  tb.innerHTML="<tr><th>#</th><th>Name</th><th>Score</th><th>Time</th></tr>";
+  r.forEach((p,k)=>{const tr=document.createElement("tr");if(p.win)tr.className="w";
+    const c=[k+1,p.name,p.pct+"% ("+p.score+"/20)",fmt(p.secs)];
+    c.forEach((v,j)=>{const td=document.createElement("td");td.textContent=v;if(j==1&&p.win){const t=document.createElement("span");t.className="tag";t.textContent="WINNER";td.appendChild(t)}tr.appendChild(td)});
+    tb.appendChild(tr)});
+  x.textContent="";x.appendChild(tb);
+  const n=document.createElement("p");n.className="note";n.textContent=w?w+" winner(s) so far (max 2, 85% and above).":"No winner yet: nobody has reached 85%.";x.appendChild(n);
+}
+init();
+</script></body></html>
